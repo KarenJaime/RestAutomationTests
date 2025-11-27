@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'idea'
 }
 
 group = 'org.rest'
@@ -7,13 +8,29 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+    mavenLocal()
+    gradlePluginPortal()
 }
 
 dependencies {
+
+    // https://mvnrepository.com/artifact/net.serenity-bdd/serenity-core
+    implementation("net.serenity-bdd:serenity-core:4.3.4")
+    // https://mvnrepository.com/artifact/net.serenity-bdd/serenity-cucumber
+    implementation("net.serenity-bdd:serenity-cucumber:4.3.4")
+    // https://mvnrepository.com/artifact/net.serenity-bdd/serenity-junit
+    implementation("net.serenity-bdd:serenity-junit:4.3.4")
+    // https://mvnrepository.com/artifact/net.serenity-bdd/serenity-screenplay
+    implementation("net.serenity-bdd:serenity-screenplay:4.3.4")
+    // https://mvnrepository.com/artifact/net.serenity-bdd/serenity-screenplay-rest
+    implementation("net.serenity-bdd:serenity-screenplay-rest:4.3.4")
+    testImplementation("io.rest-assured:rest-assured:5.5.6")
+
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
 
 test {
     useJUnitPlatform()
